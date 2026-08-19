@@ -6,7 +6,7 @@
 
 An interactive, loop-driven Command Line Interface (CLI) console application implemented in Python 3. This project was developed as a course assignment for the undergraduate **Algorithms** curriculum at the **Southern Taiwan University of Science and Technology (STUST), Department of Computer Science and Information Engineering (CSIE)**.
 
-It implements three core algorithms showcasing different algorithmic paradigms: **Divide and Conquer** and **Greedy Pathfinding**.
+It implements three algorithms: **Binary Search** and **Quick Sort** using Divide and Conquer, plus **Dijkstra's shortest path** using a greedy approach.
 
 ---
 
@@ -53,7 +53,7 @@ Student ID: 4B1YZ001
   * **E:** Student Center
   * **F:** Main Gate
 * **Structure:** Implemented using a dictionary adjacency list and Python's built-in `heapq` module as an efficient priority queue.
-* **Outputs:** A beautifully aligned table displaying the Destination, Shortest Distance, and Path Route.
+* **Outputs:** An aligned table showing the destination, shortest distance, and route.
 * **Complexity:** Time: $O((V + E) \log V)$ | Space: $O(V + E)$
 
 ---
@@ -76,7 +76,7 @@ The application handles incorrect menu selections and formatting inputs graceful
 
 ## 🧪 Running Unit Tests
 
-A comprehensive unit test suite is included in `test_main.py` covering edge cases (such as empty lists, duplicate elements, boundary targets, and disconnected graphs). Run it using:
+Unit tests in `test_main.py` cover edge cases such as empty lists, duplicate elements, boundary targets, and disconnected graphs. Run it using:
 
 ```bash
 python -m unittest test_main.py
