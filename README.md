@@ -1,99 +1,73 @@
-# AlgoTriad-CLI: Algorithms Console Application
+# AlgoTriad-CLI
 
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
-[![Linting: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+A menu-driven Python console app that runs binary search, quicksort, and Dijkstra's shortest path on input you choose or on built-in examples.
 
-An interactive, loop-driven Command Line Interface (CLI) console application implemented in Python 3. This project was developed as a course assignment for the undergraduate **Algorithms** curriculum at the **Southern Taiwan University of Science and Technology (STUST), Department of Computer Science and Information Engineering (CSIE)**.
+[Download for macOS](https://github.com/mendresvon/AlgoTriad-CLI/releases/latest) · [Portfolio](https://von-mendres-portfolio.vercel.app)
 
-It implements three algorithms: **Binary Search** and **Quick Sort** using Divide and Conquer, plus **Dijkstra's shortest path** using a greedy approach.
+## Context
 
----
+I wrote this for the Algorithms course in the CSIE department at Southern Taiwan University of Science and Technology (STUST). The assignment asked for two divide-and-conquer algorithms and one greedy algorithm behind a single interactive program, with a course header on every screen so the grader can match each run to a student.
 
-## 🎓 Academic Header Verification
+## How it works
 
-To satisfy course verification criteria, every execution screen permanently and prominently displays the following header:
+`main.py` opens a menu loop. Each option clears the screen, prints the course header, runs one demo, and waits for Enter before going back to the menu.
+
+| Option | Algorithm | What you see | Time complexity |
+| :--- | :--- | :--- | :--- |
+| 1 | Binary search | Whether the target is in the list, its index, and how many comparisons it took | O(log n) |
+| 2 | Quicksort | The list before and after an in-place sort | O(n log n) average, O(n²) worst |
+| 3 | Dijkstra | Shortest distance and route from a start node to every other node | O((V + E) log V) |
+
+Each demo has a default list or start node, so the only thing you have to type is the binary search target. Dijkstra runs on a six-node campus map, where A is the CSIE building and F is the main gate. Starting from A, it prints:
 
 ```text
-==================================================
-STUST CSIE Algorithms Assignment
-Student Name: 馬盛中
-Student ID: 4B1YZ001
-==================================================
+Target Landmark              | Shortest Distance | Path
+---------------------------------------------------------------------------
+A (CSIE Department)          | 0                 | A
+B (Library)                  | 3                 | A -> C -> B
+C (Assembly Hall)            | 2                 | A -> C
+D (Gymnasium)                | 8                 | A -> C -> B -> D
+E (Student Center)           | 10                | A -> C -> B -> D -> E
+F (Main Gate)                | 13                | A -> C -> B -> D -> E -> F
 ```
 
----
+The direct edge from A to B costs 4, so the route through C (2 + 1) shows the greedy relaxation working.
 
-## 🛠️ Implemented Algorithms
+## Engineering notes
 
-### 1. Binary Search (Divide & Conquer)
-* **Description:** Searches for a target integer within a sorted list.
-* **Core Requirement:** The search space *must* be sorted first. The program automatically checks this pre-condition and will auto-sort the input list if it is unsorted.
-* **Outputs:** 
-  * Target presence (found / not found)
-  * Element index (if found)
-  * Total comparisons/steps taken
-* **Complexity:** Time: $O(\log n)$ (Average/Worst) | Space: $O(1)$ (Auxiliary)
+- **Binary search sorts first if it has to.** If you enter an unsorted list, the program says so, sorts it, and shows the sorted list before searching, so the index it reports matches the list you see.
+- **Quicksort uses Lomuto partitioning with the first element as the pivot.** It sorts in place and recurses on both sides of the pivot. Already-sorted input is the worst case for this pivot choice, and the docstring says so.
+- **Dijkstra uses `heapq` with lazy deletion.** Stale queue entries are skipped when popped instead of being removed early. Each node keeps its full path, so the table can print routes without a separate backtracking step.
+- **Bad input doesn't crash the menu.** Non-numeric entries, empty lists, unknown menu options, and unknown start nodes all re-prompt. Ctrl+C exits cleanly without a traceback.
+- **14 unit tests** in `test_main.py` cover empty and single-element lists, duplicates, boundary targets, reverse-sorted input, and an unreachable node in Dijkstra.
 
-### 2. Quick Sort (Divide & Conquer)
-* **Description:** Performs an in-place sort on an unsorted list.
-* **Strategy:** Efficient **Lomuto Partitioning** scheme which selects the last element as the pivot, groups smaller elements on the left, larger on the right, and recursively sorts sub-arrays.
-* **Outputs:** 
-  * Array state "Before Sorting"
-  * Array state "After Sorting"
-* **Complexity:** Time: $O(n \log n)$ (Average), $O(n^2)$ (Worst-case) | Space: $O(\log n)$ (Auxiliary call stack)
+## Project layout
 
-### 3. Dijkstra's Shortest Path (Greedy Approach)
-* **Description:** Computes the shortest distance and exact node path from a starting source node to all other nodes in a weighted graph.
-* **Context:** Features a mock STUST campus landmark network:
-  * **A:** CSIE Department (Default starting source)
-  * **B:** Library
-  * **C:** Assembly Hall
-  * **D:** Gymnasium
-  * **E:** Student Center
-  * **F:** Main Gate
-* **Structure:** Implemented using a dictionary adjacency list and Python's built-in `heapq` module as an efficient priority queue.
-* **Outputs:** An aligned table showing the destination, shortest distance, and route.
-* **Complexity:** Time: $O((V + E) \log V)$ | Space: $O(V + E)$
+```text
+main.py            Interactive app: menu loop, input parsing, and all three algorithms
+test_main.py       Unit tests for the algorithms in main.py
+binary_search.py   Standalone version of each algorithm with a small demo,
+quick_sort.py      written to be read on its own
+dijkstra.py
+AlgoTriad.spec     PyInstaller recipe for the standalone executable
+```
 
----
+## Running locally
 
-## 🚀 Running the Application
-
-Ensure you have **Python 3.8+** installed. Clone the repository and execute:
+You need Python 3.9 or newer. There are no third-party dependencies.
 
 ```bash
-python main.py
+python3 main.py
+python3 -m unittest test_main.py
 ```
 
-### Input Safety & Robustness
-The application handles incorrect menu selections and formatting inputs gracefully:
-* Letters or symbols typed into integer inputs are caught by `try-except` blocks.
-* Missing or empty inputs fall back to sensible defaults.
-* Ctrl+C interrupts exit cleanly without showing traceback text.
-
----
-
-## 🧪 Running Unit Tests
-
-Unit tests in `test_main.py` cover edge cases such as empty lists, duplicate elements, boundary targets, and disconnected graphs. Run it using:
+To build the standalone executable yourself (it lands in `dist/`):
 
 ```bash
-python -m unittest test_main.py
+pip install pyinstaller
+pyinstaller AlgoTriad.spec
 ```
 
----
+## Status & boundaries
 
-## 🧹 Code Quality & Formatting
-
-The codebase strictly adheres to **PEP 8** standards and uses **Ruff** for formatting and linting.
-
-To check for lint violations:
-```bash
-ruff check .
-```
-
-To check formatting:
-```bash
-ruff format --check .
-```
+Finished course assignment. The prebuilt binary on the Releases page is for Apple Silicon Macs only. On other platforms, run it with Python or build it with the spec above. The graph is hard-coded, so to try other networks you have to edit `CAMPUS_GRAPH` in `main.py`.

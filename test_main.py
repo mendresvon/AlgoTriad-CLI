@@ -6,11 +6,12 @@ for Binary Search, Quick Sort, and Dijkstra's algorithm.
 """
 
 import unittest
+
 from main import (
-    binary_search,
-    quick_sort_in_place,
-    dijkstra,
     CAMPUS_GRAPH,
+    binary_search,
+    dijkstra,
+    quick_sort_in_place,
 )
 
 
