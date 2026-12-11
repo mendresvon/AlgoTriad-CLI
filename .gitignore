@@ -22,3 +22,6 @@ build/
 .DS_Store
 
 
+
+# PyInstaller output (prebuilt binaries live on the Releases page)
+dist/
