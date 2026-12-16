@@ -2,7 +2,7 @@
 
 A menu-driven Python console app that runs binary search, quicksort, and Dijkstra's shortest path on input you choose or on built-in examples.
 
-[Download for macOS](https://github.com/mendresvon/AlgoTriad-CLI/releases/latest) · [Portfolio](https://von-mendres-portfolio.vercel.app)
+[Download for macOS](https://github.com/mendresvon/AlgoTriad-CLI/releases/latest) · [Portfolio](https://vonmendres.com)
 
 ## Context
 
